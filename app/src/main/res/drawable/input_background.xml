@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF"/> <!-- white on focus -->
+            <corners android:radius="12dp"/>
+        </shape>
+    </item>
+
+    <!-- Default (not focused) -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#EEEEEE"/> <!-- grey when not focused -->
+            <corners android:radius="12dp"/>
+        </shape>
+    </item>
+</selector>

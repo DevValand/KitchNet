@@ -2,6 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.KitchNet" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#39e079</item>
+
+        <item name="android:statusBarColor">@color/coloPrimary</item>
+        <item name="android:navigationBarColor"></item>
+
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
     </style>
 </resources>

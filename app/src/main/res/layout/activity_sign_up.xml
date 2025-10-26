@@ -8,145 +8,198 @@
     android:background="#FFFFFF"
     android:orientation="vertical"
     android:padding="20dp"
-    tools:context=".LogIn"
-    tools:ignore="ExtraText"
-    android:fitsSystemWindows="true"
+    tools:context=".auth.LogIn"
 
     >
 
 
-    <TextView
-        android:id="@+id/textView"
+    <!-- Horizontal layout for Back button and Title -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/epilogue_extrabold"
-        android:text="@string/sign_up"
-        android:textAlignment="center"
-        android:textColor="#050505"
-        android:textColorLink="#000000"
-        android:textSize="34sp" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_marginLeft="15dp"
+        android:layout_marginRight="15dp"
 
-    <!-- Material Input Fields -->
+        >
+
+        <!-- Back button -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/backbtn"
+            app:tint="#000000"
+            android:elevation="4dp"/>
+
+        <!-- Title text -->
+        <TextView
+            android:id="@+id/textView"
+            android:layout_width="292dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/epilogue_extrabold"
+            android:gravity="center_horizontal"
+            android:text="@string/sign_up"
+            android:textColor="#050505"
+            android:textSize="34sp" />
+    </LinearLayout>
+
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/username"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="80dp"
         android:layout_marginRight="15dp"
         android:hint="@string/username"
-        app:boxStrokeColor="@color/green_theme"
+        app:boxStrokeColor="@color/coloPrimary"
         app:hintAnimationEnabled="true"
-        app:hintTextColor="@color/green_theme">
+        app:hintTextColor="@color/coloPrimary"
+        app:endIconMode="clear_text"
+        app:counterEnabled="true"
+        app:counterMaxLength="20"
+        >
 
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/epilogue_extrabold"
-            android:inputType="textEmailAddress"
+            android:inputType="text"
             android:drawableStart="@drawable/i_user"
             android:drawablePadding="10dp"
+            android:textColor="@color/coloPrimary"
+            android:id="@+id/etUsername"
             />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="10dp"
         android:layout_marginRight="15dp"
         android:hint="@string/email"
-        app:boxStrokeColor="@color/green_theme"
-        app:hintTextColor="@color/green_theme">
+        app:boxStrokeColor="@color/coloPrimary"
+        app:hintTextColor="@color/coloPrimary">
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/epilogue_extrabold"
             android:inputType="textEmailAddress"
             android:drawableStart="@drawable/i_email"
             android:drawablePadding="10dp"
+            android:textColor="@color/coloPrimary"
+
             />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/mobileNo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="10dp"
         android:layout_marginRight="15dp"
         android:hint="@string/mobile_no"
-        app:boxStrokeColor="@color/green_theme"
-        app:hintTextColor="@color/green_theme">
+        app:boxStrokeColor="@color/coloPrimary"
+        app:hintTextColor="@color/coloPrimary"
+        >
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etMobileNo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/epilogue_extrabold"
-            android:inputType="textEmailAddress"
             android:drawableStart="@drawable/i_phone_call"
             android:drawablePadding="10dp"
+            android:inputType="number"
+            android:maxLength="10"
+            android:textColor="@color/coloPrimary"
+
             />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/password"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="10dp"
         android:layout_marginRight="15dp"
         android:hint="@string/password"
-        app:boxStrokeColor="@color/green_theme"
-        app:hintTextColor="@color/green_theme"
-        app:passwordToggleEnabled="true">
+        app:boxStrokeColor="@color/coloPrimary"
+        app:hintTextColor="@color/coloPrimary"
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="@color/coloPrimary"
+        app:counterEnabled="true"
+        app:counterMaxLength="20"
+        >
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/epilogue_extrabold"
             android:inputType="textPassword"
             android:drawableStart="@drawable/i_protection"
             android:drawablePadding="10dp"
+            android:textColor="@color/coloPrimary"
             />
 
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/confirmPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
         android:layout_marginTop="10dp"
         android:layout_marginRight="15dp"
         android:hint="@string/confirm_password"
-        app:boxStrokeColor="@color/green_theme"
-        app:hintTextColor="@color/green_theme"
-        app:passwordToggleEnabled="true">
+        app:boxStrokeColor="@color/coloPrimary"
+        app:hintTextColor="@color/coloPrimary"
+        app:passwordToggleEnabled="true"
+        app:passwordToggleTint="@color/coloPrimary"
+        app:counterEnabled="true"
+        app:counterMaxLength="20"
+        >
 
         <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etConfirmPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="@font/epilogue_extrabold"
             android:inputType="textPassword"
             android:drawableStart="@drawable/i_protection"
             android:drawablePadding="10dp"
+            android:textColor="@color/coloPrimary"
             />
 
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- ProgressBar -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        android:layout_gravity="center"
+        android:backgroundTint="@color/coloPrimary"
+        />
 
     <Button
-        android:id="@+id/signup"
+        android:id="@+id/signupbtn"
         android:layout_width="349dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="10dp"
         android:layout_marginEnd="15dp"
         android:backgroundTint="#39e079"
         android:fontFamily="@font/epilogue_extrabold"
@@ -164,7 +217,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/epilogue_extrabold"
-        android:text="agreements line"
+        android:text="@string/agreements_line"
         android:textAlignment="center" />
 
     <Button
@@ -185,7 +238,8 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:layout_marginVertical="16dp"
-        android:paddingHorizontal="16dp">
+        android:paddingHorizontal="16dp"
+        android:layout_marginTop="0dp">
 
         <!-- Left line -->
         <View
@@ -198,7 +252,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="OR"
+            android:text="@string/or"
             android:textSize="14sp"
             android:textColor="#888888"
             android:paddingHorizontal="12dp" />

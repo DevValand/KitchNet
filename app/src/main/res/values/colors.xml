@@ -5,7 +5,16 @@
     <color name="start">#122017</color>
     <color name="end">#182f21</color>
     <color name="grey_light">#ede7e7</color>
-    <color name="green_theme">#39e079</color>
+
+    <color name="coloPrimary">#39e079</color>
     <color name="primary_dark">#122017</color>
+
+    <color name="bck_grd_clr">#126c50</color>
+    <color name="red" >#FF0000</color>
+
+    <color name="icon_clr">#39e079 </color>
+    <color name="text_clr">#39e079 </color>
+
+
 
 </resources>

@@ -4,7 +4,17 @@
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:statusBarColor">#39e079</item>
+
+        <item name="android:statusBarColor">@color/coloPrimary</item>
+        <item name="android:navigationBarColor"></item>
+
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+
+        <item name="statusBarForeground">@color/white</item>
     </style>
 
     <style name="Theme.KitchNet" parent="Base.Theme.KitchNet" />

@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "410347971079",
+    "firebase_url": "https://auth-signup-login-test-default-rtdb.firebaseio.com",
+    "project_id": "auth-signup-login-test",
+    "storage_bucket": "auth-signup-login-test.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:410347971079:android:86f1c05c210b0f104480a2",
+        "android_client_info": {
+          "package_name": "com.example.authentication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhjoRq4zYUdKicnmvnymxyz_tdG3S5u9Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:410347971079:android:060cec6edb6a24944480a2",
+        "android_client_info": {
+          "package_name": "com.example.kitchnet"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBhjoRq4zYUdKicnmvnymxyz_tdG3S5u9Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -78,9 +78,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         });
     }
 
-    // ------------------------------
     // Handle SIDEBAR clicks
-    // ------------------------------
     private void handleSideNavigation(@NonNull MenuItem item) {
         Fragment fragment = null;
         String title = "";
@@ -133,9 +131,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         }
     }
 
-    // ------------------------------
     // Handle BOTTOM NAV clicks
-    // ------------------------------
     private void handleBottomNavigation(@NonNull MenuItem item) {
         Fragment fragment = null;
         String title = "";
@@ -176,9 +172,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         }
     }
 
-    // ------------------------------
     // Helpers
-    // ------------------------------
     private void replaceFragment(Fragment fragment, String title) {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, fragment)

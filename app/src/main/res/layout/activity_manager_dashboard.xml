@@ -18,8 +18,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="?attr/colorPrimary"
-            android:title="Admin Dashboard"
+            android:title="Manager Dashboard"
             android:titleTextColor="@android:color/white"
+            android:backgroundTint="@color/bck_grd_clr"
             />
 
 
@@ -28,7 +29,9 @@
             android:id="@+id/fragment_container"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="?attr/actionBarSize" />
+            android:layout_marginTop="?attr/actionBarSize"
+
+            />
 
         <!-- Bottom Navigation -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
@@ -43,6 +46,7 @@
             app:labelVisibilityMode="labeled"
             android:layout_alignParentBottom="true"
 
+
             />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
@@ -50,13 +54,16 @@
     <!-- SIDEBAR NAVIGATION -->
     <com.google.android.material.navigation.NavigationView
         android:id="@+id/navigation_view"
-        android:layout_width="wrap_content"
+        android:layout_width="250dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
         app:headerLayout="@layout/sidebar_header"
         app:menu="@menu/sidebar"
         app:itemIconTint="@color/icon_color"
         app:itemTextColor="@color/text_color"
-        android:background="@color/bck_grd_clr"/>
+        android:background="@color/bck_grd_clr"
+        app:itemBackground="@color/selected_backgrnd"
+
+        />
 
 </androidx.drawerlayout.widget.DrawerLayout>

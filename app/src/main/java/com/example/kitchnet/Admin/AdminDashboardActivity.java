@@ -34,7 +34,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_admin_dashboard);
 
         // Initialize views
         drawerLayout = findViewById(R.id.drawer_layout);
@@ -119,7 +119,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         } else if (item.getItemId() == R.id.logout) {
             mAuth.signOut();
-            Intent intent = new Intent(this, LogIn.class);
+            Intent intent = new Intent(AdminDashboardActivity.this, LogIn.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

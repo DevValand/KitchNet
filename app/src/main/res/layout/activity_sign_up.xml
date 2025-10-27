@@ -32,7 +32,9 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/backbtn"
             app:tint="#000000"
-            android:elevation="4dp"/>
+            android:elevation="4dp"
+            android:contentDescription="@string/hello_blank_fragment"
+            />
 
         <!-- Title text -->
         <TextView
@@ -52,14 +54,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="15dp"
-        android:layout_marginTop="80dp"
+        android:layout_marginTop="50dp"
         android:layout_marginRight="15dp"
         android:hint="@string/username"
         app:boxStrokeColor="@color/coloPrimary"
         app:hintAnimationEnabled="true"
         app:hintTextColor="@color/coloPrimary"
         app:endIconMode="clear_text"
-        app:counterEnabled="true"
         app:counterMaxLength="20"
         >
 
@@ -125,6 +126,42 @@
             />
 
     </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Role Selection -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/roleLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Select Role"
+        app:endIconMode="dropdown_menu"
+        android:layout_marginLeft="15dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="15dp"
+        >
+
+        <AutoCompleteTextView
+            android:id="@+id/roleDropdown"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:drawableStart="@drawable/i_user"
+            android:drawablePadding="10dp"
+            android:textColorHint="@color/coloPrimary"
+            android:padding="10sp"
+            android:backgroundTint="@color/white"
+            android:textColor="@color/coloPrimary"
+            android:labelFor="@id/roleDropdown"
+            android:contentDescription="Dropdown to select a role"
+            android:importantForAccessibility="yes"
+
+            />
+    </com.google.android.material.textfield.TextInputLayout>
+
+
+
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"

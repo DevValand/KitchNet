@@ -15,6 +15,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KitchNet">
         <activity
+            android:name=".Manager.ManagerDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.KitchNet" />
+        <activity
+            android:name=".Chef.ChefDashboardActivity"
+            android:exported="false"
+            android:theme="@style/Theme.KitchNet" />
+        <activity
             android:name=".auth.ForgotPassword"
             android:exported="false"
             android:theme="@style/Theme.KitchNet" />

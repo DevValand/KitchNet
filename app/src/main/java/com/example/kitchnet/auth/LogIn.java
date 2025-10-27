@@ -17,6 +17,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.kitchnet.Admin.AdminDashboardActivity;
+import com.example.kitchnet.Chef.ChefDashboardActivity;
+import com.example.kitchnet.Manager.ManagerDashboardActivity;
 import com.example.kitchnet.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
@@ -34,7 +36,6 @@ public class LogIn extends AppCompatActivity {
     private DatabaseReference dbRef;
     private ProgressBar progressBar;
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,7 +43,7 @@ public class LogIn extends AppCompatActivity {
         setContentView(R.layout.activity_log_in);
         changeStatusBarColor("#39e079");
 
-
+        // Initialize Firebase
         auth = FirebaseAuth.getInstance();
         dbRef = FirebaseDatabase.getInstance().getReference("Users");
 
@@ -51,19 +52,21 @@ public class LogIn extends AppCompatActivity {
         Button btnLogin = findViewById(R.id.loginBtn);
         progressBar = findViewById(R.id.progressBar);
 
-        // If user is already logged in, go directly to MainActivity
-        if (FirebaseAuth.getInstance().getCurrentUser() != null) {
-            Intent intent = new Intent(LogIn.this, AdminDashboardActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); // Prevent back
-            startActivity(intent);
-            finish();
+        // ✅ Auto-login check
+        if (auth.getCurrentUser() != null) {
+            String uid = auth.getCurrentUser().getUid();
+            dbRef.child(uid).get().addOnSuccessListener(snapshot -> {
+                if (snapshot.exists()) {
+                    String role = snapshot.child("role").getValue(String.class);
+                    String username = snapshot.child("username").getValue(String.class);
+                    openDashboard(role, username);
+                }
+            });
             return;
         }
 
-
-        // Login button click
+        // ✅ Login button click
         btnLogin.setOnClickListener(v -> {
-
             String loginInput = Objects.requireNonNull(etLogin.getText()).toString().trim();
             String password = Objects.requireNonNull(etPassword.getText()).toString().trim();
 
@@ -72,8 +75,10 @@ public class LogIn extends AppCompatActivity {
                 return;
             }
 
+            progressBar.setVisibility(View.VISIBLE);
+
             if (loginInput.contains("@")) {
-                // Login with email
+                // Login with email directly
                 signInWithEmail(loginInput, password);
             } else {
                 // Login with username → find email first
@@ -82,49 +87,37 @@ public class LogIn extends AppCompatActivity {
                     for (DataSnapshot userSnap : snapshot.getChildren()) {
                         User user = userSnap.getValue(User.class);
                         if (user != null && user.username.equals(loginInput)) {
-                            progressBar.setVisibility(View.VISIBLE);
-                            signInWithEmail(user.email, password);
                             found = true;
+                            signInWithEmail(user.email, password);
                             break;
                         }
                     }
                     if (!found) {
+                        progressBar.setVisibility(View.GONE);
                         Toast.makeText(this, "Username not found", Toast.LENGTH_SHORT).show();
                     }
-                }).addOnFailureListener(e ->
-                        Toast.makeText(this, "Error fetching users: " + e.getMessage(), Toast.LENGTH_SHORT).show()
-                );
+                }).addOnFailureListener(e -> {
+                    progressBar.setVisibility(View.GONE);
+                    Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
             }
         });
 
-
-//        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-
+        // ✅ SignUp link
         Button openSignUpPage = findViewById(R.id.signupLink);
-
-        String signUpText = "New User? <font color='#39e079'>Sign Up </font>";
-
-        openSignUpPage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Intent to open SecondActivity
-                Intent intent = new Intent(LogIn.this, SignUp.class);
-                startActivity(intent);
-            }
-        });
+        String signUpText = "New User? <font color='#39e079'>Sign Up</font>";
         openSignUpPage.setText(Html.fromHtml(signUpText));
-
-        Button openForgotPage = findViewById(R.id.forgotLink);
-        openForgotPage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Intent to open SecondActivity
-                Intent intent = new Intent(LogIn.this, ForgotPassword.class);
-                startActivity(intent);
-            }
+        openSignUpPage.setOnClickListener(v -> {
+            startActivity(new Intent(LogIn.this, SignUp.class));
         });
 
+        // ✅ Forgot Password link
+        Button openForgotPage = findViewById(R.id.forgotLink);
+        openForgotPage.setOnClickListener(v -> {
+            startActivity(new Intent(LogIn.this, ForgotPassword.class));
+        });
 
+        // ✅ Layout insets
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -132,42 +125,62 @@ public class LogIn extends AppCompatActivity {
         });
     }
 
+    // ✅ Function to set status bar color
     private void changeStatusBarColor(String colorCode) {
-        // Set the status bar color
         Window window = getWindow();
-        window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);  // Optional: This will allow your layout to extend behind the status bar
-        window.setStatusBarColor(android.graphics.Color.parseColor(colorCode));  // Set the color here
+        window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        window.setStatusBarColor(android.graphics.Color.parseColor(colorCode));
     }
 
+    // ✅ Email login logic
     private void signInWithEmail(String email, String password) {
         auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
                     progressBar.setVisibility(View.GONE);
                     if (task.isSuccessful()) {
                         String uid = auth.getCurrentUser().getUid();
-
                         dbRef.child(uid).get().addOnSuccessListener(snapshot -> {
                             if (snapshot.exists()) {
                                 String username = snapshot.child("username").getValue(String.class);
-//                                String role = snapshot.child("role").getValue(String.class);
-
+                                String role = snapshot.child("role").getValue(String.class);
                                 Toast.makeText(this, "Welcome " + username, Toast.LENGTH_SHORT).show();
-
-                                Intent i = new Intent(LogIn.this, AdminDashboardActivity.class);
-                                i.putExtra("username", username);
-//                                i.putExtra("role", role);
-                                startActivity(i);
-                                finish();
+                                openDashboard(role, username);
                             } else {
                                 Toast.makeText(this, "User data not found", Toast.LENGTH_SHORT).show();
                             }
-                        });
-
+                        }).addOnFailureListener(e ->
+                                Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
+                        );
                     } else {
                         Toast.makeText(this, "Login Failed: " +
                                 Objects.requireNonNull(task.getException()).getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
 
+    // ✅ Redirect user by role using only if–else
+    private void openDashboard(String role, String username) {
+        Intent intent;
+        if (role == null) {
+            Toast.makeText(this, "Role not assigned", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        role = role.toLowerCase();
+
+        if (role.equals("admin")) {
+            intent = new Intent(LogIn.this, AdminDashboardActivity.class);
+        } else if (role.equals("manager")) {
+            intent = new Intent(LogIn.this, ManagerDashboardActivity.class);
+        } else if (role.equals("chef")) {
+            intent = new Intent(LogIn.this, ChefDashboardActivity.class);
+        } else {
+            Toast.makeText(this, "Unknown role: " + role, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        intent.putExtra("username", username);
+        startActivity(intent);
+        finish();
     }
 }

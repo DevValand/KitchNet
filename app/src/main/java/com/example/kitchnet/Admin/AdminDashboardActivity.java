@@ -1,7 +1,9 @@
 package com.example.kitchnet.Admin;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
@@ -23,13 +25,13 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class AdminDashboardActivity extends AppCompatActivity {
-
     private DrawerLayout drawerLayout;
     private NavigationView navigationView;
     private BottomNavigationView bottomNavigationView;
     private MaterialToolbar topAppBar;
     private FirebaseAuth mAuth;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +44,11 @@ public class AdminDashboardActivity extends AppCompatActivity {
         bottomNavigationView = findViewById(R.id.bottom_nav);
         topAppBar = findViewById(R.id.topAppBar);
         mAuth = FirebaseAuth.getInstance();
+
+        Menu menu = bottomNavigationView.getMenu();
+
+
+
 
         // Drawer toggle (hamburger icon)
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
@@ -100,9 +107,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         } else if (item.getItemId() == R.id.s_table) {
             fragment = new MenuFragment();
-            title = "Menu Manage.";
-            bottomNavigationView.setSelectedItemId(R.id.b_table);
-
+            title = "Table Manage.";
         } else if (item.getItemId() == R.id.s_reserv) {
             fragment = new ReservationFragment();
             title = "Reservations";
@@ -151,11 +156,6 @@ public class AdminDashboardActivity extends AppCompatActivity {
             title = "Orders";
             navigationView.setCheckedItem(R.id.s_orders);
 
-        } else if (item.getItemId() == R.id.b_table) {
-            fragment = new MenuFragment();
-            title = "Table Manage.";
-            navigationView.setCheckedItem(R.id.s_table);
-
         } else if (item.getItemId() == R.id.b_reserv) {
             fragment = new ReservationFragment();
             title = "Reservations";
@@ -172,7 +172,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         }
     }
 
-    // Helpers
+    // Helpers     /** Utility **/
     private void replaceFragment(Fragment fragment, String title) {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.fragment_container, fragment)

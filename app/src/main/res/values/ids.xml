@@ -1,0 +1,9 @@
+<resources>
+    <item name="b_recipes" type="id" />
+    <item name="b_shift" type="id" />
+    <item name="b_table" type="id" />
+    <item name="b_checkout" type="id" />
+
+
+
+</resources>

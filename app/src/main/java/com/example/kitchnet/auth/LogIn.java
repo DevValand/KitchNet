@@ -168,15 +168,19 @@ public class LogIn extends AppCompatActivity {
 
         role = role.toLowerCase();
 
-        if (role.equals("admin")) {
-            intent = new Intent(LogIn.this, AdminDashboardActivity.class);
-        } else if (role.equals("manager")) {
-            intent = new Intent(LogIn.this, ManagerDashboardActivity.class);
-        } else if (role.equals("chef")) {
-            intent = new Intent(LogIn.this, ChefDashboardActivity.class);
-        } else {
-            Toast.makeText(this, "Unknown role: " + role, Toast.LENGTH_SHORT).show();
-            return;
+        switch (role) {
+            case "admin":
+                intent = new Intent(LogIn.this, AdminDashboardActivity.class);
+                break;
+            case "manager":
+                intent = new Intent(LogIn.this, ManagerDashboardActivity.class);
+                break;
+            case "chef":
+                intent = new Intent(LogIn.this, ChefDashboardActivity.class);
+                break;
+            default:
+                Toast.makeText(this, "Unknown role: " + role, Toast.LENGTH_SHORT).show();
+                return;
         }
 
         intent.putExtra("username", username);

@@ -58,4 +58,7 @@ dependencies {
     //noinspection UseTomlInstead
     implementation("com.google.android.material:material:1.13.0")
     implementation(libs.play.services.auth)
+
+    implementation(libs.navigation.fragment.ktx)
+    implementation(libs.navigation.ui.ktx)
 }

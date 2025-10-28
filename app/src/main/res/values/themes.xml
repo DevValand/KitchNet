@@ -15,6 +15,9 @@
         <item name="android:windowTranslucentNavigation">true</item>
 
         <item name="statusBarForeground">@color/white</item>
+        <item name="fontFamily">@font/epilogue_extrabold</item>
+
+
     </style>
 
     <style name="Theme.KitchNet" parent="Base.Theme.KitchNet" />

@@ -1,7 +1,9 @@
 package com.example.kitchnet.Chef;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
@@ -13,12 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
-import com.example.kitchnet.Admin.AdminDashboardActivity;
-import com.example.kitchnet.Admin.DashboardFragment;
-import com.example.kitchnet.Admin.MenuFragment;
 import com.example.kitchnet.Admin.OrdersFragment;
-import com.example.kitchnet.Admin.ReservationFragment;
-import com.example.kitchnet.Admin.StaffFragment;
 import com.example.kitchnet.R;
 import com.example.kitchnet.auth.LogIn;
 import com.example.kitchnet.common.SettingsFragment;
@@ -36,6 +33,7 @@ public class ChefDashboardActivity extends AppCompatActivity {
     private MaterialToolbar topAppBar;
     private FirebaseAuth mAuth;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -49,6 +47,25 @@ public class ChefDashboardActivity extends AppCompatActivity {
         topAppBar = findViewById(R.id.topAppBar);
         mAuth = FirebaseAuth.getInstance();
 
+        Menu bmenu = bottomNavigationView.getMenu();
+        bmenu.removeItem(R.id.b_menu);
+        bmenu.removeItem(R.id.b_reserv);
+        bmenu.removeItem(R.id.b_staff);
+
+        Menu smenu = navigationView.getMenu();
+        smenu.removeItem(R.id.s_reserv);
+        smenu.removeItem(R.id.s_checkout);
+        smenu.removeItem(R.id.s_staff);
+
+
+//        Add Chef-specific items
+        bmenu.add(Menu.NONE, R.id.b_recipes, Menu.NONE, "Recipes")
+                .setIcon(R.drawable.ic_recipes);
+
+        bmenu.add(Menu.NONE, R.id.b_shift, Menu.NONE, "Shift")
+                .setIcon(R.drawable.ic_clock);
+
+
         // Drawer toggle (hamburger icon)
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawerLayout, topAppBar, R.string.open_drawer, R.string.close_drawer);
@@ -61,12 +78,13 @@ public class ChefDashboardActivity extends AppCompatActivity {
         TextView tvWelcome = headerView.findViewById(R.id.tvWelcome);
         if (user != null && user.getEmail() != null) {
             String username = user.getEmail().split("@")[0];
-            tvWelcome.setText("Welcome, " + username);
+            tvWelcome.setText("Welcome, Chef " + username);
         }
 
-        // Default fragment
+
+        // Default fragment (Dashboard)
         if (savedInstanceState == null) {
-            replaceFragment(new DashboardFragment(), "Dashboard");
+            replaceFragment(new ChefDashboardFragment(), "Dashboard");
             setActiveMenu(R.id.s_dashboard, R.id.b_dashboard);
         }
 
@@ -89,41 +107,32 @@ public class ChefDashboardActivity extends AppCompatActivity {
         Fragment fragment = null;
         String title = "";
 
-        if (item.getItemId() == R.id.s_dashboard) {
-            fragment = new DashboardFragment();
+        int id = item.getItemId();
+        if (id == R.id.s_dashboard) {
+            fragment = new ChefDashboardFragment();
             title = "Dashboard";
             bottomNavigationView.setSelectedItemId(R.id.b_dashboard);
 
-        } else if (item.getItemId() == R.id.s_menu) {
-            fragment = new MenuFragment();
-            title = "Menu";
-            bottomNavigationView.setSelectedItemId(R.id.b_menu);
-
-        } else if (item.getItemId() == R.id.s_orders) {
-            fragment = new OrdersFragment();
+        } else if (id == R.id.s_orders) {
+            fragment = new OrderListFragment();
             title = "Orders";
             bottomNavigationView.setSelectedItemId(R.id.b_orders);
 
-        } else if (item.getItemId() == R.id.s_table) {
-            fragment = new MenuFragment();
-            title = "Menu Manage.";
-            bottomNavigationView.setSelectedItemId(R.id.b_table);
+        } else if (id == R.id.s_recipes) {
+            fragment = new RecipesFragment();
+            title = "Recipes";
+            bottomNavigationView.setSelectedItemId(R.id.b_recipes);
 
-        } else if (item.getItemId() == R.id.s_reserv) {
-            fragment = new ReservationFragment();
-            title = "Reservations";
-            bottomNavigationView.setSelectedItemId(R.id.b_reserv);
+        } else if (id == R.id.s_shift) {
+            fragment = new ShiftFragment();
+            title = "Shifts";
+            bottomNavigationView.setSelectedItemId(R.id.b_shift);
 
-        } else if (item.getItemId() == R.id.s_staff) {
-            fragment = new StaffFragment();
-            title = "Staff";
-            bottomNavigationView.setSelectedItemId(R.id.b_staff);
-
-        } else if (item.getItemId() == R.id.s_settings) {
+        } else if (id == R.id.s_settings) {
             fragment = new SettingsFragment();
             title = "Settings";
 
-        } else if (item.getItemId() == R.id.logout) {
+        } else if (id == R.id.logout) {
             mAuth.signOut();
             Intent intent = new Intent(ChefDashboardActivity.this, LogIn.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -137,40 +146,32 @@ public class ChefDashboardActivity extends AppCompatActivity {
         }
     }
 
+
     // Handle BOTTOM NAV clicks
     private void handleBottomNavigation(@NonNull MenuItem item) {
         Fragment fragment = null;
         String title = "";
 
-        if (item.getItemId() == R.id.b_dashboard) {
-            fragment = new DashboardFragment();
+        int id = item.getItemId();
+        if (id == R.id.b_dashboard) {
+            fragment = new ChefDashboardFragment();
             title = "Dashboard";
             navigationView.setCheckedItem(R.id.s_dashboard);
 
-        } else if (item.getItemId() == R.id.b_menu) {
-            fragment = new MenuFragment();
-            title = "Menu";
-            navigationView.setCheckedItem(R.id.s_menu);
-
-        } else if (item.getItemId() == R.id.b_orders) {
+        } else if (id == R.id.b_orders) {
             fragment = new OrdersFragment();
             title = "Orders";
             navigationView.setCheckedItem(R.id.s_orders);
 
-        } else if (item.getItemId() == R.id.b_table) {
-            fragment = new MenuFragment();
-            title = "Table Manage.";
-            navigationView.setCheckedItem(R.id.s_table);
+        } else if (id == R.id.b_recipes) {
+            fragment = new RecipesFragment();
+            title = "Recipes";
+            navigationView.setCheckedItem(R.id.s_recipes);
 
-        } else if (item.getItemId() == R.id.b_reserv) {
-            fragment = new ReservationFragment();
-            title = "Reservations";
-            navigationView.setCheckedItem(R.id.s_reserv);
-
-        } else if (item.getItemId() == R.id.b_staff) {
-            fragment = new StaffFragment();
-            title = "Staff";
-            navigationView.setCheckedItem(R.id.s_staff);
+        } else if (id == R.id.b_shift) {
+            fragment = new ShiftFragment();
+            title = "Shifts";
+            navigationView.setCheckedItem(R.id.s_shift);
         }
 
         if (fragment != null) {

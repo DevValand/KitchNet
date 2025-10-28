@@ -44,9 +44,7 @@
             app:itemIconTint="@color/icon_color"
             app:itemTextColor="@color/text_color"
             app:labelVisibilityMode="labeled"
-            android:layout_alignParentBottom="true"
-
-
+            android:padding="5dp"
             />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
@@ -63,7 +61,6 @@
         app:itemTextColor="@color/text_color"
         android:background="@color/bck_grd_clr"
         app:itemBackground="@color/selected_backgrnd"
-
         />
 
 </androidx.drawerlayout.widget.DrawerLayout>

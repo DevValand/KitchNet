@@ -9,7 +9,7 @@
 
         <item
             android:id="@+id/s_dashboard"
-            android:icon="@drawable/ic_dashboard"
+            android:icon="@drawable/ic_dashboard_filled"
             android:title="Dashboard"/>
 
         <item
@@ -24,17 +24,32 @@
 
         <item
             android:id="@+id/s_table"
-            android:icon="@drawable/ic_table"
+            android:icon="@drawable/ic_table_filled"
             android:title="Table Management"/>
 
         <item
             android:id="@+id/s_reserv"
-            android:icon="@drawable/ic_reserv"
+            android:icon="@drawable/ic_reserv_filled"
             android:title="Reservations"/>
         <item
             android:id="@+id/s_staff"
             android:icon="@drawable/ic_staffs"
             android:title="Staff"/>
+         <item
+            android:id="@+id/s_recipes"
+            android:icon="@drawable/ic_recipes"
+            android:title="Recipes"/>
+        <item
+            android:id="@+id/s_shift"
+            android:icon="@drawable/ic_clock"
+            android:title="Shift"/>
+        <item
+            android:id="@+id/s_checkout"
+            android:icon="@drawable/ic_checkout"
+            android:title="Checkout"/>
+
+
+
         <item
             android:id="@+id/s_settings"
             android:icon="@drawable/ic_settings"

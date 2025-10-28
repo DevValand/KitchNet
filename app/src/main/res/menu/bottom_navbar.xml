@@ -1,38 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-
     >
 
     <item
         android:id="@+id/b_dashboard"
-        android:icon="@drawable/ic_dashboard"
+        android:icon="@drawable/dashboard_selector"
         android:title="Dashboard"/>
 
     <item
         android:id="@+id/b_menu"
-        android:icon="@drawable/menu"
+        android:icon="@drawable/ic_menu"
         android:title="Menu"/>
 
     <item
         android:id="@+id/b_orders"
-        android:icon="@drawable/ic_orders"
+        android:icon="@drawable/orders_selector"
         android:title="Orders"/>
 
-    <item
-        android:id="@+id/b_table"
-        android:icon="@drawable/ic_table"
-        android:title="Table Manag."/>
 
     <item
         android:id="@+id/b_reserv"
-        android:icon="@drawable/ic_reserv"
+        android:icon="@drawable/reserv_selector"
         android:title="Reservations"/>
 
     <item
         android:id="@+id/b_staff"
         android:icon="@drawable/ic_staffs"
         android:title="Staff"/>
+
+<!--    <item-->
+<!--        android:id="@+id/b_table"-->
+<!--        android:icon="@drawable/ic_table"-->
+<!--        android:title="Table Manag."-->
+<!--        />-->
+
+<!--    <item-->
+<!--        android:id="@+id/b_recipes"-->
+<!--        android:icon="@drawable/ic_recipes"-->
+<!--        android:title="Recipes"/>-->
+
+<!--    <item-->
+<!--        android:id="@+id/b_shift"-->
+<!--        android:icon="@drawable/ic_clock"-->
+<!--        android:title="Shift"/>-->
+
+<!--    <item-->
+<!--        android:id="@+id/b_checkout"-->
+<!--        android:icon="@drawable/ic_checkout"-->
+<!--        android:title="Checkout"/>-->
 
 
 </menu>

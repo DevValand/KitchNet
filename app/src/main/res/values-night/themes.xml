@@ -10,5 +10,7 @@
         <item name="windowActionBar">false</item>
         <item name="android:windowTranslucentStatus">true</item>
         <item name="android:windowTranslucentNavigation">true</item>
+        <item name="fontFamily">@font/epilogue_extrabold</item>
+
     </style>
 </resources>

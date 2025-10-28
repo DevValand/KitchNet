@@ -45,8 +45,6 @@
             app:itemTextColor="@color/text_color"
             app:labelVisibilityMode="labeled"
             android:layout_alignParentBottom="true"
-
-
             />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>

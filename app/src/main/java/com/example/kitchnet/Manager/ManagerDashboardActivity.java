@@ -80,7 +80,7 @@ public class ManagerDashboardActivity extends AppCompatActivity {
 
         // Default fragment
         if (savedInstanceState == null) {
-            replaceFragment(new DashboardFragment(), "Dashboard");
+            replaceFragment(new ManagerDashboardFragment(), "Dashboard");
             setActiveMenu(R.id.s_dashboard, R.id.b_dashboard);
         }
 
@@ -152,7 +152,7 @@ public class ManagerDashboardActivity extends AppCompatActivity {
         String title = "";
 
         if (item.getItemId() == R.id.b_dashboard) {
-            fragment = new DashboardFragment();
+            fragment = new ManagerDashboardFragment();
             title = "Dashboard";
             navigationView.setCheckedItem(R.id.s_dashboard);
 
@@ -185,7 +185,7 @@ public class ManagerDashboardActivity extends AppCompatActivity {
     // Helpers
     private void replaceFragment(Fragment fragment, String title) {
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, fragment)
+                .replace(R.id.fragment_managerDash_container, fragment)
                 .commit();
         topAppBar.setTitle(title);
     }

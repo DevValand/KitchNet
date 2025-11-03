@@ -182,7 +182,7 @@ public class ChefDashboardActivity extends AppCompatActivity {
     // Helpers
     private void replaceFragment(Fragment fragment, String title) {
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, fragment)
+                .replace(R.id.fragment_chefDash_container, fragment)
                 .commit();
         topAppBar.setTitle(title);
     }

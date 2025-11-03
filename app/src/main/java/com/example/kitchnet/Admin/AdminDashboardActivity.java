@@ -38,6 +38,12 @@ public class AdminDashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_admin_dashboard);
 
+        Fragment fragment = new DashboardFragment();
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragment_adminDash_container, fragment)
+                .commit();
+
         // Initialize views
         drawerLayout = findViewById(R.id.drawer_layout);
         navigationView = findViewById(R.id.navigation_view);
@@ -46,10 +52,6 @@ public class AdminDashboardActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         Menu menu = bottomNavigationView.getMenu();
-
-
-
-
         // Drawer toggle (hamburger icon)
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawerLayout, topAppBar, R.string.open_drawer, R.string.close_drawer);
@@ -175,7 +177,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
     // Helpers     /** Utility **/
     private void replaceFragment(Fragment fragment, String title) {
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, fragment)
+                .replace(R.id.fragment_adminDash_container, fragment)
                 .commit();
         topAppBar.setTitle(title);
     }

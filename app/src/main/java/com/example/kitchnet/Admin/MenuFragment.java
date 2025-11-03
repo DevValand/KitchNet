@@ -3,12 +3,15 @@ package com.example.kitchnet.Admin;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.kitchnet.R;
+import com.google.android.material.tabs.TabLayout;
+import com.google.android.material.tabs.TabLayoutMediator;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -55,12 +58,48 @@ public class MenuFragment extends Fragment {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
+
+
     }
+
+
+    TabLayout tabLayout;
+    ViewPager2 viewPager;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+
+        View view = inflater.inflate(R.layout.fragment_menu, container, false);
+
+        tabLayout = view.findViewById(R.id.tabLayout);
+        viewPager = view.findViewById(R.id.viewPager);
+
+        // Set adapter for ViewPager2
+        MenuPagerAdapter adapter = new MenuPagerAdapter(requireActivity());
+        viewPager.setAdapter(adapter);
+
+        // Link TabLayout with ViewPager2
+        new TabLayoutMediator(tabLayout, viewPager,
+                (tab, position) -> {
+                    switch (position) {
+                        case 0:
+                            tab.setText("Categories");
+                            break;
+                        case 1:
+                            tab.setText("Items");
+                            break;
+                        case 2:
+                            tab.setText("Modifiers");
+                            break;
+                        case 3:
+                            tab.setText("Availability");
+                            break;
+                    }
+                }).attach();
+
+
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_menu, container, false);
+        return view;
     }
 }

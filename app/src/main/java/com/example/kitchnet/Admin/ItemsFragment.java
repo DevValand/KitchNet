@@ -1,14 +1,28 @@
 package com.example.kitchnet.Admin;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import com.example.kitchnet.R;
+import com.example.kitchnet.adapters.MenuItemAdapter;
+import com.example.kitchnet.models.MenuItem;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.DocumentChange;
+
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -39,6 +53,12 @@ public class ItemsFragment extends Fragment {
      * @return A new instance of fragment ItemsFragment.
      */
     // TODO: Rename and change types and number of parameters
+
+    private RecyclerView recyclerItems;
+    private MenuItemAdapter adapter;
+    private List<MenuItem> itemList;
+    private FirebaseFirestore db;
+
     public static ItemsFragment newInstance(String param1, String param2) {
         ItemsFragment fragment = new ItemsFragment();
         Bundle args = new Bundle();
@@ -57,10 +77,56 @@ public class ItemsFragment extends Fragment {
         }
     }
 
+    FloatingActionButton btnAddItem;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_items, container, false);
+        View view = inflater.inflate(R.layout.fragment_items, container, false);
+        recyclerItems = view.findViewById(R.id.recyclerItems);
+        recyclerItems.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        btnAddItem = view.findViewById(R.id.btnAddItem);
+
+        db = FirebaseFirestore.getInstance();
+        itemList = new ArrayList<>();
+        adapter = new MenuItemAdapter(getContext(), itemList);
+        recyclerItems.setAdapter(adapter);
+
+        // Listen for Firestore updates
+        db.collection("menuItems").addSnapshotListener((value, error) -> {
+            if (error != null || value == null) return;
+
+            itemList.clear();
+            for (DocumentChange dc : value.getDocumentChanges()) {
+                if (dc.getType() == DocumentChange.Type.ADDED) {
+                    itemList.add(dc.getDocument().toObject(MenuItem.class));
+                }
+            }
+            adapter.notifyDataSetChanged();
+        });
+
+        // Add button click
+        btnAddItem.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), AddMenuItemActivity.class);
+            startActivity(intent);
+        });
+
+        loadItems();
+        return view;
+    }
+    private void loadItems() {
+        db.collection("menu_items")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .addSnapshotListener((value, error) -> {
+                    if (error != null) return;
+                    itemList.clear();
+                    for (DocumentSnapshot doc : value.getDocuments()) {
+                        MenuItem item = doc.toObject(MenuItem.class);
+                        if (item != null) item.setId(doc.getId());
+                        itemList.add(item);
+                    }
+                    adapter.notifyDataSetChanged();
+                });
     }
 }

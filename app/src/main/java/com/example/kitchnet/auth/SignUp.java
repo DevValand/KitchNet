@@ -28,7 +28,7 @@ import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Objects;
 
-import models.User;
+import com.example.kitchnet.models.User;
 
 public class SignUp extends AppCompatActivity {
 

@@ -60,6 +60,13 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
     implementation(libs.play.services.auth)
 
+    implementation("com.google.firebase:firebase-firestore:25.1.1")
+    implementation("com.google.firebase:firebase-storage:21.0.1")
+    implementation("com.firebaseui:firebase-ui-firestore:8.0.2")
+
     implementation(libs.navigation.fragment.ktx)
     implementation(libs.navigation.ui.ktx)
+
+    implementation ("com.github.bumptech.glide:glide:5.0.5");
+    annotationProcessor ("com.github.bumptech.glide:compiler:5.0.5");
 }

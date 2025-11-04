@@ -1,4 +1,4 @@
-package models;
+package com.example.kitchnet.models;
 
 public class User {
     public String username;

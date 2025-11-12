@@ -133,7 +133,7 @@ public class SignUp extends AppCompatActivity {
 
                                 String uid = firebaseUser.getUid();
                                 // Default role set to pending (until admin approval)
-                                User newUser = new User(username, mobile, email, selectedRole);
+                                User newUser = new User(username, mobile, email, selectedRole,null);
 
                                 // Step 3 — Save user data to Firebase Realtime Database
                                 dbRef.child(uid).setValue(newUser)
@@ -178,7 +178,7 @@ public class SignUp extends AppCompatActivity {
         Button logInLink = findViewById(R.id.logInLink);
 
         String fullText = "By signing up, you agree to our <br> <font color='#39e079'>Terms of Service</font> and <font color='#39e079'>Privacy Policy</font>";
-        String logInText = "Already have an account? <font color='#39e079'>Login</font>";
+        String logInText = "Already have an account? Login";
 
         agreements.setText(Html.fromHtml(fullText));
         logInLink.setText(Html.fromHtml(logInText));

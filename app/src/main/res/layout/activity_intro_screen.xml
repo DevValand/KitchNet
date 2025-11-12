@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#f8f6f6"
     android:orientation="vertical"
     tools:context=".auth.IntroScreen"
     android:fitsSystemWindows="true"
@@ -14,7 +13,8 @@
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
-        android:layout_height="610dp">
+        android:layout_height="610dp"
+        >
     </androidx.viewpager2.widget.ViewPager2>
 
     <com.google.android.material.tabs.TabLayout
@@ -26,9 +26,7 @@
         app:tabMode="fixed"
         app:tabGravity="center"
         android:contentDescription="Page Indicator"
-        android:backgroundTint="#f8f6f6"
-
-    />
+        />
 
     <Button
         android:id="@+id/logIn"
@@ -42,7 +40,7 @@
         android:hapticFeedbackEnabled="true"
         android:text="@string/login_btn"
         android:textAlignment="center"
-        android:textColor="#000000"
+        android:textColor="@color/black"
         android:textColorLink="#FFFFFF"
         android:textStyle="bold" />
 
@@ -58,7 +56,6 @@
         android:hapticFeedbackEnabled="true"
         android:text="@string/signup_btn"
         android:textAlignment="center"
-        android:textColor="#000000"
-        android:textColorLink="#FFFFFF"
+        android:textColor="@color/black"
         android:textStyle="bold" />
 </LinearLayout>

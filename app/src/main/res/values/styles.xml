@@ -4,4 +4,12 @@
         <!-- Set the status bar color for all activities -->
         <item name="android:statusBarColor">@color/coloPrimary</item>  <!-- Define green_theme in colors.xml -->
     </style>
+
+    <style name="CustomDialog" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:windowMinWidthMajor">90%</item>
+        <item name="android:windowMinWidthMinor">90%</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
+
 </resources>

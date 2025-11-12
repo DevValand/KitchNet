@@ -11,7 +11,9 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="10dp"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:backgroundTint="@android:color/transparent"
+        >
 
         <ImageView
             android:id="@+id/ivItemImage"
@@ -35,7 +37,16 @@
                 android:text="Item Name"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                android:textColor="#1A3A3A" />
+                />
+
+            <TextView
+                android:id="@+id/tvItemCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Main Course"
+                android:textSize="14sp"
+                android:textColor="@color/sub_text_clr"
+                android:layout_marginTop="2dp" />
 
             <TextView
                 android:id="@+id/tvItemPrice"
@@ -46,14 +57,6 @@
                 android:textSize="16sp"
                 android:layout_marginTop="4dp" />
 
-            <TextView
-                android:id="@+id/tvItemCategory"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Main Course"
-                android:textSize="14sp"
-                android:textColor="@color/sub_text_clr"
-                android:layout_marginTop="2dp" />
         </LinearLayout>
 
         <ImageButton
@@ -62,7 +65,8 @@
             android:layout_height="36dp"
             android:background="@android:color/transparent"
             android:src="@android:drawable/ic_menu_edit"
-            app:tint="@color/coloPrimary" />
+            app:tint="@color/coloPrimary"
+            />
 
         <ImageButton
             android:id="@+id/btnDelete"

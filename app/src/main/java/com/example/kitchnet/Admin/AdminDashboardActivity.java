@@ -1,12 +1,14 @@
 package com.example.kitchnet.Admin;
 
 import android.annotation.SuppressLint;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -125,11 +127,14 @@ public class AdminDashboardActivity extends AppCompatActivity {
             title = "Settings";
 
         } else if (item.getItemId() == R.id.logout) {
-            mAuth.signOut();
-            Intent intent = new Intent(AdminDashboardActivity.this, LogIn.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+//            mAuth.signOut();
+//            Intent intent = new Intent(AdminDashboardActivity.this, LogIn.class);
+//            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//            startActivity(intent);
+//            finish();
+
+            // Show the logout confirmation dialog
+            showLogoutDialog();
             return;
         }
 
@@ -137,6 +142,35 @@ public class AdminDashboardActivity extends AppCompatActivity {
             replaceFragment(fragment, title);
         }
     }
+
+
+    private void showLogoutDialog() {
+        new AlertDialog.Builder(this)  // 'this' refers to the current Activity context
+                .setTitle("Log Out")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log Out", (dialog, which) -> {
+                    performLogout();  // Perform logout action if the user confirms
+                })
+                .setNegativeButton("Cancel", null)  // Dismiss dialog if "Cancel" is clicked
+                .show();
+    }
+
+    private void performLogout() {
+        if (mAuth != null) {
+            mAuth.signOut(); // ✅ Sign out the current Firebase user
+        }
+
+        Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+
+        // Navigate to the login screen and clear the back stack
+        Intent intent = new Intent(this, LogIn.class); // 'this' refers to the activity context
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK); // Clears the back stack
+        startActivity(intent);
+
+        // Close the current activity (AdminDashboardActivity) after logging out
+        finish();
+    }
+
 
     // Handle BOTTOM NAV clicks
     private void handleBottomNavigation(@NonNull MenuItem item) {

@@ -94,7 +94,7 @@ public class ItemsFragment extends Fragment {
         recyclerItems.setAdapter(adapter);
 
         // Listen for Firestore updates
-        db.collection("menuItems").addSnapshotListener((value, error) -> {
+        db.collection("menu_items").addSnapshotListener((value, error) -> {
             if (error != null || value == null) return;
 
             itemList.clear();

@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
     android:orientation="vertical"
     android:padding="20dp"
     tools:context=".auth.LogIn"
@@ -31,9 +30,10 @@
             android:layout_height="match_parent"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@drawable/backbtn"
-            app:tint="#000000"
             android:elevation="4dp"
             android:contentDescription="@string/hello_blank_fragment"
+            app:tint="@color/coloPrimary"
+            
             />
 
         <!-- Title text -->
@@ -43,11 +43,12 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:layout_marginStart="10dp"
-            android:fontFamily="@font/epilogue_extrabold"
+            android:textColor="@color/coloPrimary"
             android:gravity="center_horizontal"
             android:text="@string/sign_up"
-            android:textColor="#050505"
-            android:textSize="34sp" />
+            android:textSize="34sp"
+            
+            />
     </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -67,7 +68,7 @@
         <com.google.android.material.textfield.TextInputEditText
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/epilogue_extrabold"
+            
             android:inputType="text"
             android:drawableStart="@drawable/i_user"
             android:drawablePadding="10dp"
@@ -91,7 +92,7 @@
             android:id="@+id/etEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/epilogue_extrabold"
+            
             android:inputType="textEmailAddress"
             android:drawableStart="@drawable/i_email"
             android:drawablePadding="10dp"
@@ -116,7 +117,7 @@
             android:id="@+id/etMobileNo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/epilogue_extrabold"
+            
             android:drawableStart="@drawable/i_phone_call"
             android:drawablePadding="10dp"
             android:inputType="number"
@@ -182,7 +183,7 @@
             android:id="@+id/etPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/epilogue_extrabold"
+            
             android:inputType="textPassword"
             android:drawableStart="@drawable/i_protection"
             android:drawablePadding="10dp"
@@ -210,7 +211,7 @@
             android:id="@+id/etConfirmPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/epilogue_extrabold"
+            
             android:inputType="textPassword"
             android:drawableStart="@drawable/i_protection"
             android:drawablePadding="10dp"
@@ -233,19 +234,19 @@
 
     <Button
         android:id="@+id/signupbtn"
-        android:layout_width="349dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
         android:layout_marginTop="10dp"
+        android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
         android:backgroundTint="#39e079"
-        android:fontFamily="@font/epilogue_extrabold"
+        
         android:hapticFeedbackEnabled="true"
         android:text="@string/signup_btn"
         android:textAlignment="center"
-        android:textColor="#000000"
-        android:textColorLink="#FFFFFF"
-        android:textStyle="bold" />
+        android:textStyle="bold" 
+        android:textColor="@color/black"
+        />
 
     <TextView
         android:id="@+id/agreements"
@@ -253,7 +254,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
-        android:fontFamily="@font/epilogue_extrabold"
+        
         android:text="@string/agreements_line"
         android:textAlignment="center" />
 
@@ -262,14 +263,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:backgroundTint="#ffffff"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="10dp"
         android:elevation="4dp"
-        android:fontFamily="@font/epilogue_extrabold"
+
         android:text="@string/logInLink"
         android:textAlignment="center"
-        android:textColor="#101010" />
+        android:backgroundTint="#39e079"
+        android:textColor="@color/black"
+        
+        />
 
-    <LinearLayout
+<!--    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -278,14 +284,14 @@
         android:paddingHorizontal="16dp"
         android:layout_marginTop="0dp">
 
-        <!-- Left line -->
+        &lt;!&ndash; Left line &ndash;&gt;
         <View
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_weight="1"
             android:background="#CCCCCC" />
 
-        <!-- Middle Text -->
+        &lt;!&ndash; Middle Text &ndash;&gt;
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -294,7 +300,7 @@
             android:textColor="#888888"
             android:paddingHorizontal="12dp" />
 
-        <!-- Right line -->
+        &lt;!&ndash; Right line &ndash;&gt;
         <View
             android:layout_width="0dp"
             android:layout_height="1dp"
@@ -307,12 +313,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:text="Sign in using Google" />
-
-
-
-    <!--        android:drawableStart="@drawable/gicon"-->
-<!--        android:icon="@drawable/gicon"-->
+        android:text="Sign in using Google" />-->
 
 
 

@@ -12,15 +12,71 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:id="@+id/addItemHead"
-            android:layout_width="wrap_content"
+        <!-- 🔙 Back Button + Title Row -->
+<!--        <LinearLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:gravity="center_vertical|center_horizontal"-->
+<!--            android:layout_marginBottom="20dp"-->
+<!--            >-->
+
+<!--            <ImageView-->
+<!--                android:id="@+id/ivBack"-->
+<!--                android:layout_width="30dp"-->
+<!--                android:layout_height="30dp"-->
+<!--                android:clickable="true"-->
+<!--                android:contentDescription="Back"-->
+<!--                android:focusable="true"-->
+<!--                android:src="@drawable/backbtn"-->
+<!--                app:tint="@color/coloPrimary" />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/addItemHead"-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Add New Item"-->
+<!--                android:textSize="22sp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textColor="@color/coloPrimary"-->
+<!--                android:layout_marginStart="16dp" />-->
+<!--        </LinearLayout>-->
+
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Add New Item"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_gravity="center"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="20dp"
+            android:paddingHorizontal="8dp">
+
+            <!-- 🔙 Back Button (Left Corner) -->
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:src="@drawable/backbtn"
+                android:contentDescription="Back"
+                android:clickable="true"
+                android:focusable="true"
+                app:tint="@color/coloPrimary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:elevation="4dp"
+
+                />
+
+            <!-- 🏷️ Heading (Centered) -->
+            <TextView
+                android:id="@+id/addItemHead"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:text="Add New Item"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/coloPrimary" />
+        </RelativeLayout>
+
 
         <!-- Divider -->
         <View
@@ -28,7 +84,6 @@
             android:layout_height="1dp"
             android:background="@color/icon_clr"
             android:layout_marginBottom="24dp" />
-
 
         <!-- Item Name -->
         <TextView
@@ -40,20 +95,17 @@
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
-
         <EditText
             android:id="@+id/etItemName"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:hint="e.g., Spicy Tuna Roll"
-            android:textColorHint="#CCCCCC"
             android:textColor="#1A3A3A"
             android:textSize="16sp"
             android:paddingHorizontal="16dp"
             android:background="@drawable/edit_text_border"
             android:layout_marginBottom="20dp"
             android:inputType="text" />
-
 
         <!-- Price -->
         <TextView
@@ -88,7 +140,6 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:hint="0.00"
-                android:textColorHint="#CCCCCC"
                 android:textColor="#1A3A3A"
                 android:textSize="16sp"
                 android:layout_marginStart="8dp"
@@ -129,7 +180,6 @@
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:hint="Describe the item"
-            android:textColorHint="#CCCCCC"
             android:textColor="#1A3A3A"
             android:textSize="16sp"
             android:paddingHorizontal="16dp"
@@ -138,6 +188,7 @@
             android:layout_marginBottom="20dp"
             android:inputType="textMultiLine"
             android:gravity="top" />
+
         <!-- Image Picker -->
         <LinearLayout
             android:id="@+id/layoutUploadImage"
@@ -153,8 +204,7 @@
                 android:layout_width="64dp"
                 android:layout_height="64dp"
                 android:src="@drawable/ic_upload"
-                android:contentDescription="Upload Icon"
-                />
+                android:contentDescription="Upload Icon" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -180,8 +230,8 @@
             android:layout_height="wrap_content"
             android:text="Save Item"
             android:textStyle="bold"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/icon_clr" />
+            android:backgroundTint="@color/selected_backgrnd"
+            android:textColor="@color/coloPrimary" />
 
     </LinearLayout>
 </ScrollView>

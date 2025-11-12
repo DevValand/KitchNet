@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F5FFF5">
+    >
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,7 +12,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- 🔙 Back Button + Title Row -->
+        <!-- Back Button + Title Row -->
 <!--        <LinearLayout-->
 <!--            android:layout_width="match_parent"-->
 <!--            android:layout_height="wrap_content"-->
@@ -90,7 +90,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Item Name"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -100,7 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:hint="e.g., Spicy Tuna Roll"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:paddingHorizontal="16dp"
             android:background="@drawable/edit_text_border"
@@ -112,7 +112,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Price"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -130,7 +130,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="\u20B9"
-                android:textColor="#1A3A3A"
+                android:textColor="@color/coloPrimary" 
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -140,7 +140,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:hint="0.00"
-                android:textColor="#1A3A3A"
+                android:textColor="@color/coloPrimary" 
                 android:textSize="16sp"
                 android:layout_marginStart="8dp"
                 android:background="@android:color/transparent"
@@ -152,7 +152,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Category"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -163,14 +163,15 @@
             android:layout_height="56dp"
             android:background="@drawable/edit_text_border"
             android:paddingHorizontal="16dp"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="20dp"
+            />
 
         <!-- Description -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Description"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
@@ -180,7 +181,7 @@
             android:layout_width="match_parent"
             android:layout_height="120dp"
             android:hint="Describe the item"
-            android:textColor="#1A3A3A"
+            android:textColor="@color/coloPrimary" 
             android:textSize="16sp"
             android:paddingHorizontal="16dp"
             android:paddingVertical="12dp"
@@ -230,8 +231,8 @@
             android:layout_height="wrap_content"
             android:text="Save Item"
             android:textStyle="bold"
-            android:backgroundTint="@color/selected_backgrnd"
-            android:textColor="@color/coloPrimary" />
+            android:backgroundTint="@color/coloPrimary"
+            android:textColor="@color/white" />
 
     </LinearLayout>
 </ScrollView>

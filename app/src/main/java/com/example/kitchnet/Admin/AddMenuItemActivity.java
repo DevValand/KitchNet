@@ -68,6 +68,12 @@ public class AddMenuItemActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_menu_item);
 
+        ImageView ivBack = findViewById(R.id.ivBack);
+        ivBack.setOnClickListener(v -> {
+            onBackPressed(); // go back to the fragment automatically
+        });
+
+
         initViews();
         setupSpinner();
         setupFirebase();

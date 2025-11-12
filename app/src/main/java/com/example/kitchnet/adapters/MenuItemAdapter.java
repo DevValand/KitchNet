@@ -45,7 +45,7 @@ public class MenuItemAdapter extends RecyclerView.Adapter<MenuItemAdapter.ViewHo
 
         Glide.with(context)
                 .load(item.getImageUrl())
-                .placeholder(R.drawable.ic_upload)
+                .placeholder(R.drawable.ic_menu)
                 .into(holder.ivItemImage);
 
         // Edit

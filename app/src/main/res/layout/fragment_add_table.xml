@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    tools:context=".Admin.AddTableFragment"
+    >
+
+    <!-- Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:elevation="4dp"
+        >
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/backbtn"
+            android:contentDescription="Back"
+            app:tint="@color/coloPrimary"
+            />
+
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Add New Table"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="@color/coloPrimary"
+            android:layout_marginStart="16dp"
+            />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <!-- Table Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Table Name / Number"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/coloPrimary"
+                />
+
+            <EditText
+                android:id="@+id/etTableName"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:hint="e.g., Table 12 or T12"
+                android:textColorHint="@color/coloPrimary"
+                android:padding="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/edit_text_border"
+                android:inputType="text"
+                android:textColor="@color/coloPrimary"
+                />
+
+            <!-- Category -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Category"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/coloPrimary"
+                android:layout_marginTop="24dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerCategory"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:padding="16dp"
+                android:foregroundTint="@color/coloPrimary"
+                android:background="@drawable/edit_text_border"
+                />
+
+            <!-- Seating Capacity -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Seating Capacity"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/coloPrimary"
+                android:layout_marginTop="24dp"/>
+
+            <EditText
+                android:id="@+id/etSeatingCapacity"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:hint="e.g., 4"
+                android:textColorHint="@color/coloPrimary"
+                android:padding="16dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/edit_text_border"
+                android:textColor="@color/coloPrimary"
+                android:inputType="number"/>
+
+            <!-- Status -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/coloPrimary"
+                android:layout_marginTop="24dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerStatus"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:padding="16dp"
+                android:background="@drawable/edit_text_border"
+                android:textColor="@color/coloPrimary"
+                android:textColorHint="@color/coloPrimary"
+                android:foregroundTint="@color/coloPrimary"
+
+                />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Add/Update Button -->
+    <Button
+        android:id="@+id/btnSubmit"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Add Table"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:backgroundTint="@color/coloPrimary"
+        android:layout_margin="24dp"
+        />
+
+</LinearLayout>

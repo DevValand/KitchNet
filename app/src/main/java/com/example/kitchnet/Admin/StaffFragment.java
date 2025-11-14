@@ -11,6 +11,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.SearchView;
 import android.widget.Toast;
 
 import com.example.kitchnet.R;
@@ -80,6 +81,10 @@ public class StaffFragment extends Fragment {
 
     DatabaseReference dbRef;
     FirebaseAuth auth;
+
+    List<User> filteredList = new ArrayList<>();
+    SearchView searchStaff;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -87,6 +92,9 @@ public class StaffFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_staff, container, false);
 
         recyclerStaff = view.findViewById(R.id.recyclerStaff);
+
+        searchStaff = view.findViewById(R.id.searchStaff);
+
 
         recyclerStaff.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -97,6 +105,8 @@ public class StaffFragment extends Fragment {
         recyclerStaff.setAdapter(staffAdapter);
 
         loadUsers();
+
+        setupSearch();
 
         return view;
     }
@@ -119,6 +129,38 @@ public class StaffFragment extends Fragment {
             @Override
             public void onCancelled(DatabaseError error) {}
         });
+    }
+
+    private void setupSearch() {
+
+        searchStaff.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                filterUsers(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                filterUsers(newText);
+                return true;
+            }
+        });
+    }
+
+    private void filterUsers(String text) {
+        filteredList.clear();
+
+        for (User user : userList) {
+            if (user.getUsername().toLowerCase().contains(text.toLowerCase()) ||
+                    user.getEmail().toLowerCase().contains(text.toLowerCase()) ||
+                    user.getRole().toLowerCase().contains(text.toLowerCase())) {
+
+                filteredList.add(user);
+            }
+        }
+
+        staffAdapter.filterList(filteredList);
     }
 
     private void confirmDelete(User user) {

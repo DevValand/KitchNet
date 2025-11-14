@@ -39,7 +39,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="$2,450"
+                    android:text="\u20B9 2,450"
 
                     android:textSize="24sp"
                     android:textStyle="bold"
@@ -109,16 +109,18 @@
             android:spacing="8dp">
 
             <LinearLayout
+                android:id="@+id/addNewItemFrag"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/card_background"
                 android:padding="12dp"
                 android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                >
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
                     android:src="@android:drawable/ic_menu_add"
                     android:backgroundTint="@color/icon_clr"
                     app:tint="@color/icon_clr"
@@ -144,9 +146,9 @@
                 >
 
                 <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@android:drawable/ic_menu_add"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/ic_people"
                     android:backgroundTint="@color/icon_clr"
                     app:tint="@color/icon_clr"
 
@@ -155,8 +157,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Manage Waiters &amp; Chef"
-
+                    android:text="Manage Managers &amp; Chefs"
                     android:textSize="14sp"
                     android:layout_marginStart="12dp" />
             </LinearLayout>

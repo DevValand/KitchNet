@@ -1,9 +1,14 @@
-package com.example.kitchnet.Admin;
+package com.example.kitchnet.adapters;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
+
+import com.example.kitchnet.Admin.AvailabilityFragment;
+import com.example.kitchnet.Admin.CategoriesFragment;
+import com.example.kitchnet.Admin.ItemsFragment;
+import com.example.kitchnet.Admin.ModifiersFragment;
 
 public class MenuPagerAdapter extends FragmentStateAdapter {
 

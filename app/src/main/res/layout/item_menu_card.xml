@@ -70,6 +70,8 @@
             android:background="@android:color/transparent"
             android:src="@android:drawable/ic_menu_edit"
             app:tint="@color/coloPrimary"
+            android:elevation="4dp"
+
             />
 
         <ImageButton
@@ -77,7 +79,7 @@
             android:layout_width="36dp"
             android:layout_height="36dp"
             android:background="@android:color/transparent"
-            android:src="@android:drawable/ic_delete"
+            android:src="@android:drawable/ic_menu_delete"
             app:tint="@color/red" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

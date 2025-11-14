@@ -25,12 +25,23 @@
         android:layout_marginRight="20dp"
         />
 
+    <SearchView
+        android:id="@+id/searchStaff"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="80dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:elevation="4dp"
+        android:iconifiedByDefault="false"
+        android:queryHint="Search staff..." />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerStaff"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/titleStaff"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="60dp"
         android:padding="12dp" />
 
 </RelativeLayout>

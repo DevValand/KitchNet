@@ -67,5 +67,11 @@ public class StaffAdapter extends RecyclerView.Adapter<StaffAdapter.StaffViewHol
             txtRole = itemView.findViewById(R.id.txtRole);
         }
     }
+
+    public void filterList(List<User> filteredList) {
+        userList = filteredList;
+        notifyDataSetChanged();
+    }
+
 }
 

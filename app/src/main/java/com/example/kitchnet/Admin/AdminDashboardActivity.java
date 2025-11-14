@@ -111,7 +111,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         } else if (item.getItemId() == R.id.s_table) {
             fragment = new TableFragment();
-            title = "Table Manage.";
+            title = "Table Management";
+            bottomNavigationView.setSelectedItemId(-1);
 
         } else if (item.getItemId() == R.id.s_reserv) {
             fragment = new ReservationFragment();
@@ -128,11 +129,6 @@ public class AdminDashboardActivity extends AppCompatActivity {
             title = "Settings";
 
         } else if (item.getItemId() == R.id.logout) {
-//            mAuth.signOut();
-//            Intent intent = new Intent(AdminDashboardActivity.this, LogIn.class);
-//            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-//            startActivity(intent);
-//            finish();
 
             // Show the logout confirmation dialog
             showLogoutDialog();

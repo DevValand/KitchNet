@@ -110,8 +110,9 @@ public class AdminDashboardActivity extends AppCompatActivity {
             bottomNavigationView.setSelectedItemId(R.id.b_orders);
 
         } else if (item.getItemId() == R.id.s_table) {
-            fragment = new MenuFragment();
+            fragment = new TableFragment();
             title = "Table Manage.";
+
         } else if (item.getItemId() == R.id.s_reserv) {
             fragment = new ReservationFragment();
             title = "Reservations";

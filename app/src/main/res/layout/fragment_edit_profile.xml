@@ -3,21 +3,24 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    >
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:padding="16dp"
+        >
 
         <!-- Header -->
         <ImageView
             android:id="@+id/backButton"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:padding="12dp"
+            android:padding="5dp"
             android:src="@drawable/ic_back"
             android:contentDescription="Back"
+            app:tint="@color/coloPrimary"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             android:background="?attr/selectableItemBackgroundBorderless"
@@ -30,6 +33,7 @@
             android:text="Edit Profile"
             android:textSize="24sp"
             android:textStyle="bold"
+            android:textColor="@color/coloPrimary"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
@@ -86,6 +90,8 @@
             android:id="@+id/fullNameLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="@color/coloPrimary"
+
             android:text="User Name"
             android:textSize="16sp"
             android:layout_marginTop="40dp"
@@ -99,7 +105,8 @@
             android:layout_marginTop="8dp"
             android:hint="Enter your user name"
             android:textColor="@color/black"
-
+            android:drawableRight="@android:drawable/ic_menu_edit"
+            android:drawableTint="@color/coloPrimary"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:inputType="textPersonName"
@@ -112,6 +119,8 @@
             android:id="@+id/emailLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="@color/coloPrimary"
+
             android:text="Email Address"
             android:textSize="16sp"
             android:layout_marginTop="24dp"
@@ -125,19 +134,24 @@
             android:layout_marginTop="8dp"
             android:hint="Enter your email"
             android:textColor="@color/black"
-
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:inputType="textEmailAddress"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/emailLabel" />
+            app:layout_constraintTop_toBottomOf="@id/emailLabel"
+            android:enabled="false"
+
+
+            />
 
         <!-- Phone Number -->
         <TextView
             android:id="@+id/phoneLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:textColor="@color/coloPrimary"
+
             android:text="Mobile Number"
             android:textSize="16sp"
             android:layout_marginTop="24dp"
@@ -151,6 +165,8 @@
             android:layout_marginTop="8dp"
             android:hint="Enter your mobile number"
             android:textColor="@color/black"
+            android:drawableRight="@android:drawable/ic_menu_edit"
+            android:drawableTint="@color/coloPrimary"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
             android:inputType="phone"
@@ -173,8 +189,8 @@
         <!-- Save Button -->
         <Button
             android:id="@+id/btnSave"
-            android:layout_width="0dp"
-            android:layout_height="56dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:text="Save Changes"
             android:textColor="@android:color/white"
             android:textSize="18sp"

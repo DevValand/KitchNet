@@ -24,7 +24,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-public class EditProfile extends DialogFragment {
+public class EditProfileFragment extends DialogFragment {
 
     private EditText etUsername, etEmail, etMobile;
     private Button btnSave, btnCancel;
@@ -34,12 +34,12 @@ public class EditProfile extends DialogFragment {
     private DatabaseReference dbRef;
     private String uid;
 
-    public EditProfile() {
+    public EditProfileFragment() {
         // Required empty public constructor
     }
 
-    public static EditProfile newInstance(String param1, String param2) {
-        EditProfile fragment = new EditProfile();
+    public static EditProfileFragment newInstance(String param1, String param2) {
+        EditProfileFragment fragment = new EditProfileFragment();
         Bundle args = new Bundle();
         args.putString("param1", param1);
         args.putString("param2", param2);
@@ -111,20 +111,20 @@ public class EditProfile extends DialogFragment {
         });
     }
 
-
-    private void updateUserData() {
+    private void
+    updateUserData() {
         String username = etUsername.getText().toString().trim();
-        String email = etEmail.getText().toString().trim();
+//        String email = etEmail.getText().toString().trim();
         String mobile = etMobile.getText().toString().trim();
 
         if (TextUtils.isEmpty(username)) {
             etUsername.setError("Enter username");
             return;
         }
-        if (TextUtils.isEmpty(email)) {
+/*        if (TextUtils.isEmpty(email)) {
             etEmail.setError("Enter email");
             return;
-        }
+        }*/
         if (TextUtils.isEmpty(mobile)) {
             etMobile.setError("Enter mobile number");
             return;
@@ -134,7 +134,7 @@ public class EditProfile extends DialogFragment {
 
         // Update data in Firebase Database
         dbRef.child("username").setValue(username);
-        dbRef.child("email").setValue(email);
+//        dbRef.child("email").setValue(email);
         dbRef.child("mobile").setValue(mobile)
                 .addOnCompleteListener(task -> {
                     progressBar.setVisibility(View.GONE);

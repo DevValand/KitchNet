@@ -7,16 +7,18 @@ public class User {
     public String email;
     public String role;
     public String profileImageUrl;
+    private String uid;
 
     // Empty constructor required for Firebase
     public User() {}
 
-    public User(String username, String mobile, String email, String role, String profileImageUrl) {
+    public User(String username, String mobile, String email, String role, String profileImageUrl, String uid) {
         this.username = username;
         this.mobile = mobile;
         this.email = email;
         this.role = role;
         this.profileImageUrl = profileImageUrl;
+        this.uid = uid;
     }
 
     //  getters & setters
@@ -58,5 +60,9 @@ public class User {
 
     public void setProfileImageUrl(String profileImageUrl) {
         this.profileImageUrl = profileImageUrl;
+    }
+
+    public String getUid() {
+        return uid;
     }
 }

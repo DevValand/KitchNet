@@ -44,18 +44,18 @@
         app:boxStrokeColor="@color/coloPrimary"
         app:hintTextColor="@color/coloPrimary"
         app:hintAnimationEnabled="true"
+
         >
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etLogIn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            
-            android:inputType="textEmailAddress"
+
             android:drawableStart="@drawable/i_user"
             android:drawablePadding="10dp"
-            android:textColor="@color/coloPrimary"
-            />
+            android:inputType="textEmailAddress"
+            android:textColor="@color/coloPrimary" />
 
     </com.google.android.material.textfield.TextInputLayout>
 

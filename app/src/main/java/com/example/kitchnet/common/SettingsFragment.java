@@ -14,6 +14,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.kitchnet.R;
+import com.example.kitchnet.auth.ChangePasswordFragment;
 import com.example.kitchnet.auth.LogIn;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -22,6 +23,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+
 /**
  * A simple {@link Fragment} subclass.
  * Use the {@link SettingsFragment#newInstance} factory method to
@@ -71,7 +73,7 @@ public class SettingsFragment extends Fragment {
     }
 
     private LinearLayout btnLogOut, roleBaseSettingSec;
-    private LinearLayout btnEditProfile; // ✅ ADDED
+    private LinearLayout btnEditProfile,btnChangePassword; // ✅ ADDED
     private FirebaseAuth mAuth;
     private DatabaseReference dbRef;
     private TextView tvuserName, tvroleName, tvroleSettingHead;
@@ -85,12 +87,23 @@ public class SettingsFragment extends Fragment {
 
         // ✅ Then find the view
         btnLogOut = view.findViewById(R.id.btnLogOut);
-        btnEditProfile = view.findViewById(R.id.btnEditProfile); // ✅ ADDED
+        btnEditProfile = view.findViewById(R.id.btnEditProfile);
 
         tvuserName = view.findViewById(R.id.userName);
         tvroleName = view.findViewById(R.id.roleName);
         roleBaseSettingSec = view.findViewById(R.id.roleBaseSettingSec);
         tvroleSettingHead = view.findViewById(R.id.roleSettingHead);
+        btnChangePassword = view.findViewById(R.id.btnChangePassword);
+
+        btnChangePassword.setOnClickListener(v -> {
+            ChangePasswordFragment dialog = new ChangePasswordFragment();
+            dialog.show(getChildFragmentManager(), "ChangePasswordDialog");
+        });
+
+        btnEditProfile.setOnClickListener(v -> {
+            EditProfileFragment dialog = new EditProfileFragment();
+            dialog.show(getChildFragmentManager(), "EditProfileDialog");
+        });
 
 
 
@@ -104,19 +117,8 @@ public class SettingsFragment extends Fragment {
         // ✅ Set the click listener
         btnLogOut.setOnClickListener(v -> showLogoutDialog());
 
-        // ✅ ADDED - Set click listener for Edit Profile button
-        btnEditProfile.setOnClickListener(v -> openEditProfile());
-
         return view;
     }
-
-    // ✅ ADDED - Method to navigate to Edit Profile fragment
-    private void openEditProfile() {
-            EditProfile editProfileDialog = new EditProfile();
-            editProfileDialog.show(getChildFragmentManager(), "EditProfileDialog");
-
-    }
-
 
     private void loadUserRole(String uid) {
         dbRef = FirebaseDatabase.getInstance().getReference("Users").child(uid);
@@ -126,7 +128,7 @@ public class SettingsFragment extends Fragment {
             public void onDataChange(DataSnapshot snapshot) {
                 if (snapshot.exists()) {
                     String role = snapshot.child("role").getValue(String.class);
-                    tvroleName.setText("Role: "+role);
+                    tvroleName.setText("Role: " + role);
                     tvroleSettingHead.setText(role + " Settings");
 
                     String userName = snapshot.child("username").getValue(String.class);
@@ -135,11 +137,11 @@ public class SettingsFragment extends Fragment {
                     if (roleBaseSettingSec != null) {
                         if (role == null || role.equalsIgnoreCase("admin")) {
                             roleBaseSettingSec.setVisibility(View.VISIBLE);
-                        } else if(role.equalsIgnoreCase("manager")){
+                        } else if (role.equalsIgnoreCase("manager")) {
                             roleBaseSettingSec.setVisibility(View.GONE);
-                        }else if(role.equalsIgnoreCase("chef")){
+                        } else if (role.equalsIgnoreCase("chef")) {
                             roleBaseSettingSec.setVisibility(View.GONE);
-                        }else {
+                        } else {
                             roleBaseSettingSec.setVisibility(View.GONE);
                         }
                     }

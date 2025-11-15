@@ -1,31 +1,30 @@
 package com.example.kitchnet.adapters;
 
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.PopupMenu;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.kitchnet.R;
 import com.example.kitchnet.models.Table;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHolder> {
 
     private List<Table> tables = new ArrayList<>();
-    private OnTableClickListener listener;
+    private final OnTableDeleteListener listener;
 
-    public interface OnTableClickListener {
-        void onEditClick(Table table);
+    public interface OnTableDeleteListener {
         void onDeleteClick(Table table);
     }
 
-    public TableAdapter(OnTableClickListener listener) {
+    public TableAdapter(OnTableDeleteListener listener) {
         this.listener = listener;
     }
 
@@ -55,7 +54,7 @@ public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHol
 
     class TableViewHolder extends RecyclerView.ViewHolder {
         TextView tvTableName, tvCategory, tvSeats, tvStatus;
-        ImageButton btnMenu;
+        ImageButton btnDeleteTable;
 
         TableViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -63,48 +62,36 @@ public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHol
             tvCategory = itemView.findViewById(R.id.tvCategory);
             tvSeats = itemView.findViewById(R.id.tvSeats);
             tvStatus = itemView.findViewById(R.id.tvStatus);
-            btnMenu = itemView.findViewById(R.id.btnMenu);
+            btnDeleteTable = itemView.findViewById(R.id.btnDeleteTable);
         }
 
-        void bind(Table table) {
+        void bind(final Table table) {
             tvTableName.setText(table.getTableName());
             tvCategory.setText(table.getCategory());
             tvSeats.setText(table.getSeatingCapacity() + " seats");
             tvStatus.setText(table.getStatus());
 
-            // Set status color
-            switch (table.getStatus()) {
-                case "Available":
-                    tvStatus.setTextColor(itemView.getContext().getColor(android.R.color.holo_green_dark));
-                    break;
-                case "Occupied":
-                    tvStatus.setTextColor(itemView.getContext().getColor(android.R.color.holo_red_dark));
-                    break;
-                case "Reserved":
-                    tvStatus.setTextColor(itemView.getContext().getColor(android.R.color.holo_orange_dark));
-                    break;
-            }
+            setStatusColor(table.getStatus());
 
-            btnMenu.setOnClickListener(v -> showPopupMenu(v, table));
+            btnDeleteTable.setOnClickListener(v -> listener.onDeleteClick(table));
         }
 
-        private void showPopupMenu(View view, Table table) {
-            PopupMenu popupMenu = new PopupMenu(view.getContext(), view);
-            popupMenu.inflate(R.menu.menu_table_options);
-
-            popupMenu.setOnMenuItemClickListener(item -> {
-                int itemId = item.getItemId();
-                if (itemId == R.id.action_edit) {
-                    listener.onEditClick(table);
-                    return true;
-                } else if (itemId == R.id.action_delete) {
-                    listener.onDeleteClick(table);
-                    return true;
-                }
-                return false;
-            });
-
-            popupMenu.show();
+        private void setStatusColor(String status) {
+            int color;
+            switch (status) {
+                case "Available":
+                    color = android.R.color.holo_green_dark;
+                    break;
+                case "Occupied":
+                    color = android.R.color.holo_red_dark;
+                    break;
+                case "Reserved":
+                    color = android.R.color.holo_orange_dark;
+                    break;
+                default:
+                    color = android.R.color.black;
+            }
+            tvStatus.setTextColor(itemView.getContext().getColor(color));
         }
     }
 }

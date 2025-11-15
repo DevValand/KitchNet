@@ -1,8 +1,6 @@
 package com.example.kitchnet.models;
 
-import java.io.Serializable;
-
-public class Table implements Serializable {
+public class Table {
     private String id;
     private String tableName;
     private String category;

@@ -114,6 +114,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
             title = "Table Management";
             bottomNavigationView.setSelectedItemId(-1);
 
+
         } else if (item.getItemId() == R.id.s_reserv) {
             fragment = new ReservationFragment();
             title = "Reservations";

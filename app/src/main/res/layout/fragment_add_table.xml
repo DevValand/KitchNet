@@ -38,6 +38,7 @@
             android:textStyle="bold"
             android:textColor="@color/coloPrimary"
             android:layout_marginStart="16dp"
+            android:textAlignment="center"
             />
     </LinearLayout>
 
@@ -63,20 +64,19 @@
                 android:textColor="@color/coloPrimary"
                 />
 
+            <!-- Category -->
             <EditText
                 android:id="@+id/etTableName"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:hint="e.g., Table 12 or T12"
-                android:textColorHint="@color/coloPrimary"
-                android:padding="16dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/edit_text_border"
+                android:hint="Ex. Table 12 / T12"
                 android:inputType="text"
+                android:padding="16dp"
                 android:textColor="@color/coloPrimary"
-                />
+                android:textColorHint="@color/coloPrimary" />
 
-            <!-- Category -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -110,7 +110,7 @@
                 android:id="@+id/etSeatingCapacity"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:hint="e.g., 4"
+                android:hint="Ex. 4"
                 android:textColorHint="@color/coloPrimary"
                 android:padding="16dp"
                 android:layout_marginTop="8dp"

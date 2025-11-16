@@ -28,17 +28,15 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_view"
+            android:src="@drawable/ic_grid"
             android:contentDescription="Grid View"
-            app:tint="@color/black"
             />
 
         <ImageButton
             android:id="@+id/btnMenu"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:src="@drawable/ic_menu"
+            android:src="@drawable/ic_listview"
             android:contentDescription="Menu"/>
     </LinearLayout>
 

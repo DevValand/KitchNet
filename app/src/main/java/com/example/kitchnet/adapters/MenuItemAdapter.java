@@ -2,7 +2,6 @@ package com.example.kitchnet.adapters;
 
 import android.app.AlertDialog;
 import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,7 +9,6 @@ import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
-import com.example.kitchnet.Admin.AddMenuItemActivity;
 import com.example.kitchnet.R;
 import com.example.kitchnet.models.MenuItem;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -21,10 +19,16 @@ public class MenuItemAdapter extends RecyclerView.Adapter<MenuItemAdapter.ViewHo
     private Context context;
     private List<MenuItem> itemList;
     private FirebaseFirestore db;
+    private OnItemEditListener editListener;
 
-    public MenuItemAdapter(Context context, List<MenuItem> itemList) {
+    public interface OnItemEditListener {
+        void onEditClick(MenuItem item);
+    }
+
+    public MenuItemAdapter(Context context, List<MenuItem> itemList, OnItemEditListener editListener) {
         this.context = context;
         this.itemList = itemList;
+        this.editListener = editListener;
         db = FirebaseFirestore.getInstance();
     }
 
@@ -48,28 +52,13 @@ public class MenuItemAdapter extends RecyclerView.Adapter<MenuItemAdapter.ViewHo
                 .placeholder(R.drawable.ic_menu)
                 .into(holder.ivItemImage);
 
-        // Edit
-//        holder.btnEdit.setOnClickListener(v -> {
-//            // Optional: open dialog or navigate to edit activity
-//            Toast.makeText(context, "Edit feature coming soon", Toast.LENGTH_SHORT).show();
-//        });
-
         holder.btnEdit.setOnClickListener(v -> {
-            Intent intent = new Intent(context, AddMenuItemActivity.class);
-            intent.putExtra("isEditMode", true);
-            intent.putExtra("itemId", item.getId());
-            intent.putExtra("name", item.getName());
-            intent.putExtra("price", item.getPrice());
-            intent.putExtra("category", item.getCategory());
-            intent.putExtra("description", item.getDescription());
-            intent.putExtra("imageUrl", item.getImageUrl());
-
-            // start new activity from adapter
-            context.startActivity(intent);
+            if (editListener != null) {
+                editListener.onEditClick(item);
+            }
         });
 
 
-        // Delete
         holder.btnDelete.setOnClickListener(v -> {
             new AlertDialog.Builder(context)
                     .setTitle("Delete Item")

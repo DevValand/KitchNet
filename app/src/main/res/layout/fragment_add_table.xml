@@ -77,24 +77,24 @@
                 android:textColor="@color/coloPrimary"
                 android:textColorHint="@color/coloPrimary" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Category"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="@color/coloPrimary"
-                android:layout_marginTop="24dp"/>
+<!--            <TextView-->
+<!--                android:layout_width="wrap_content"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:text="Category"-->
+<!--                android:textSize="16sp"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textColor="@color/coloPrimary"-->
+<!--                android:layout_marginTop="24dp"/>-->
 
-            <Spinner
-                android:id="@+id/spinnerCategory"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="8dp"
-                android:padding="16dp"
-                android:foregroundTint="@color/coloPrimary"
-                android:background="@drawable/edit_text_border"
-                />
+<!--            <Spinner-->
+<!--                android:id="@+id/spinnerCategory"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="56dp"-->
+<!--                android:layout_marginTop="8dp"-->
+<!--                android:padding="16dp"-->
+<!--                android:foregroundTint="@color/coloPrimary"-->
+<!--                android:background="@drawable/edit_text_border"-->
+<!--                />-->
 
             <!-- Seating Capacity -->
             <TextView

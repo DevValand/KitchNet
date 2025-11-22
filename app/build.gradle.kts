@@ -1,6 +1,15 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+}
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(FileInputStream(localPropertiesFile))
 }
 
 android {
@@ -19,6 +28,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        
+        buildConfigField("String", "CLOUD_NAME", "\"${localProperties.getProperty("CLOUD_NAME")}\"")
+        buildConfigField("String", "CLOUD_API_KEY", "\"${localProperties.getProperty("CLOUD_API_KEY")}\"")
+        buildConfigField("String", "CLOUD_API_SECRET", "\"${localProperties.getProperty("CLOUD_API_SECRET")}\"")
     }
 
     buildTypes {
@@ -28,7 +41,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
         }
+
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -36,6 +51,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -69,6 +85,8 @@ dependencies {
 
     implementation ("com.github.bumptech.glide:glide:5.0.5");
     annotationProcessor ("com.github.bumptech.glide:compiler:5.0.5");
+
+    implementation("com.cloudinary:cloudinary-android:2.3.1")
 
 
 }

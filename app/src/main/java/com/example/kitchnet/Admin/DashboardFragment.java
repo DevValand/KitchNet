@@ -60,18 +60,42 @@ public class DashboardFragment extends Fragment {
         }
     }
 
-    LinearLayout addNewItemFrag ;
+    LinearLayout  btnaddNewItemFrag, btnmanageUsers;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_admin_dashboard, container, false);
 
-        addNewItemFrag = view.findViewById(R.id.addNewItemFrag);
 
-        addNewItemFrag.setOnClickListener(v -> {
-            Intent intent = new Intent(requireActivity(), AddMenuItemActivity.class);
-            startActivity(intent);
+        // Find the view by its ID
+        btnaddNewItemFrag = view.findViewById(R.id.addNewItemFrag);
+
+        // Set the correct OnClickListener to open the AddMenuItemActivity
+        btnaddNewItemFrag.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Open AddMenuItemActivity using an Intent
+                Intent intent = new Intent(getActivity(), AddMenuItemActivity.class);
+                startActivity(intent);
+            }
         });
+
+        // This listener OVERWRITES the first one and opens AdminDashboardActivity instead
+        btnmanageUsers = view.findViewById(R.id.manageUsers);
+        btnmanageUsers.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // This is the correct action: Navigate to StaffFragment
+                StaffFragment staffFragment = new StaffFragment();
+                if (getActivity() != null) {
+                    getParentFragmentManager().beginTransaction() // It's good practice to use getParentFragmentManager()
+                            .replace(R.id.fragment_container_view, staffFragment) // Make sure this container ID is correct!
+                            .addToBackStack(null)
+                            .commit();
+                }
+            }
+        });
+
 
         return view;
     }

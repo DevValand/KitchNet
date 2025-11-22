@@ -135,6 +135,7 @@ public class SignUp extends AppCompatActivity {
                                 // Default role set to pending (until admin approval)
                                 User newUser = new User(username, mobile, email, selectedRole,null,uid);
 
+
                                 // Step 3 — Save user data to Firebase Realtime Database
                                 dbRef.child(uid).setValue(newUser)
                                         .addOnSuccessListener(aVoid -> {

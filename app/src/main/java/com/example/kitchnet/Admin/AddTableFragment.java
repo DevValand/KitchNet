@@ -43,7 +43,7 @@ public class AddTableFragment extends DialogFragment {
         AddTableFragment fragment = new AddTableFragment();
         if (table != null) {
             Bundle args = new Bundle();
-            args.putSerializable(ARG_TABLE, (Serializable) table); // Updated to use proper object (removed casting to Serializable)
+            args.putSerializable(ARG_TABLE, (Serializable) table);
             fragment.setArguments(args);
         }
         return fragment;
@@ -53,7 +53,6 @@ public class AddTableFragment extends DialogFragment {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Check if table is passed → edit mode
         if (getArguments() != null && getArguments().containsKey(ARG_TABLE)) {
             editingTable = (Table) getArguments().getSerializable(ARG_TABLE);
             isEditMode = true;
@@ -73,7 +72,7 @@ public class AddTableFragment extends DialogFragment {
         setupFirestore();
 
         if (isEditMode) {
-            populateFieldsForEdit(); // Populate fields if in edit mode
+            populateFieldsForEdit();
         }
 
         return view;
@@ -91,20 +90,12 @@ public class AddTableFragment extends DialogFragment {
         btnBack.setOnClickListener(v -> dismiss());
         btnSubmit.setOnClickListener(v -> saveTable());
 
-        tvTitle.setText(isEditMode ? "Edit Table" : "Add Table"); // Updated title dynamically
-        btnSubmit.setText(isEditMode ? "Update Table" : "Save Table"); // Button text changes based on edit mode
+        tvTitle.setText(isEditMode ? "Edit Table" : "Add Table");
+        btnSubmit.setText(isEditMode ? "Update Table" : "Save Table");
     }
 
     private void setupSpinners() {
-        // Category Spinner
-        String[] categories = {"Inside", "Outside"};
-        ArrayAdapter<String> categoryAdapter = new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_spinner_item, categories);
-        categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerCategory.setAdapter(categoryAdapter);
-
-        // Status Spinner
-        String[] statuses = {"Available", "Occupied", "Reserved"};
+        String[] statuses = {"Available", "Occupied"};
         ArrayAdapter<String> statusAdapter = new ArrayAdapter<>(requireContext(),
                 android.R.layout.simple_spinner_item, statuses);
         statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -121,12 +112,6 @@ public class AddTableFragment extends DialogFragment {
         etTableName.setText(editingTable.getTableName());
         etSeatingCapacity.setText(String.valueOf(editingTable.getSeatingCapacity()));
 
-        // Set category spinner
-        ArrayAdapter<String> categoryAdapter = (ArrayAdapter<String>) spinnerCategory.getAdapter();
-        int categoryPosition = categoryAdapter.getPosition(editingTable.getCategory());
-        spinnerCategory.setSelection(categoryPosition);
-
-        // Set status spinner
         ArrayAdapter<String> statusAdapter = (ArrayAdapter<String>) spinnerStatus.getAdapter();
         int statusPosition = statusAdapter.getPosition(editingTable.getStatus());
         spinnerStatus.setSelection(statusPosition);
@@ -135,7 +120,6 @@ public class AddTableFragment extends DialogFragment {
     private void saveTable() {
         String tableName = etTableName.getText().toString().trim();
         String seatingCapacityStr = etSeatingCapacity.getText().toString().trim();
-        String category = spinnerCategory.getSelectedItem().toString();
         String status = spinnerStatus.getSelectedItem().toString();
 
         if (TextUtils.isEmpty(tableName)) {
@@ -168,12 +152,10 @@ public class AddTableFragment extends DialogFragment {
 
         Map<String, Object> tableData = new HashMap<>();
         tableData.put("tableName", tableName);
-        tableData.put("category", category);
         tableData.put("seatingCapacity", seatingCapacity);
         tableData.put("status", status);
 
         if (isEditMode && editingTable != null) {
-            // Updated for edit mode → updating existing table
             db.collection("tables")
                     .document(editingTable.getId())
                     .update(tableData)
@@ -186,7 +168,6 @@ public class AddTableFragment extends DialogFragment {
                         Toast.makeText(getContext(), "Error updating table: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                     });
         } else {
-            // Add new table
             db.collection("tables")
                     .add(tableData)
                     .addOnSuccessListener(documentReference -> {

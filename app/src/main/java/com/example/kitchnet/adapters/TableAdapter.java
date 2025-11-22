@@ -18,13 +18,14 @@ import java.util.List;
 public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHolder> {
 
     private List<Table> tables = new ArrayList<>();
-    private final OnTableDeleteListener listener;
+    private final OnTableInteractionListener listener;
 
-    public interface OnTableDeleteListener {
+    public interface OnTableInteractionListener {
         void onDeleteClick(Table table);
+        void onEditClick(Table table);
     }
 
-    public TableAdapter(OnTableDeleteListener listener) {
+    public TableAdapter(OnTableInteractionListener listener) {
         this.listener = listener;
     }
 
@@ -54,25 +55,27 @@ public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHol
 
     class TableViewHolder extends RecyclerView.ViewHolder {
         TextView tvTableName, tvCategory, tvSeats, tvStatus;
-        ImageButton btnDeleteTable;
+        ImageButton btnEditTable, btnDeleteTable;
 
         TableViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTableName = itemView.findViewById(R.id.tvTableName);
-            tvCategory = itemView.findViewById(R.id.tvCategory);
+//            tvCategory = itemView.findViewById(R.id.tvCategory);
             tvSeats = itemView.findViewById(R.id.tvSeats);
             tvStatus = itemView.findViewById(R.id.tvStatus);
+            btnEditTable = itemView.findViewById(R.id.btnEditTable);
             btnDeleteTable = itemView.findViewById(R.id.btnDeleteTable);
         }
 
         void bind(final Table table) {
             tvTableName.setText(table.getTableName());
-            tvCategory.setText(table.getCategory());
+//            tvCategory.setText(table.getCategory());
             tvSeats.setText(table.getSeatingCapacity() + " seats");
             tvStatus.setText(table.getStatus());
 
             setStatusColor(table.getStatus());
 
+            btnEditTable.setOnClickListener(v -> listener.onEditClick(table));
             btnDeleteTable.setOnClickListener(v -> listener.onDeleteClick(table));
         }
 
@@ -85,9 +88,9 @@ public class TableAdapter extends RecyclerView.Adapter<TableAdapter.TableViewHol
                 case "Occupied":
                     color = android.R.color.holo_red_dark;
                     break;
-                case "Reserved":
-                    color = android.R.color.holo_orange_dark;
-                    break;
+//                case "Reserved":
+//                    color = android.R.color.holo_orange_dark;
+//                    break;
                 default:
                     color = android.R.color.black;
             }

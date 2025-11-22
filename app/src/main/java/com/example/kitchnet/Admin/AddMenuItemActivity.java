@@ -16,7 +16,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
@@ -163,6 +162,7 @@ public class AddMenuItemActivity extends AppCompatActivity {
                 .addOnSuccessListener(unused -> {
                     progressDialog.dismiss();
                     Toast.makeText(this, "Item updated successfully!", Toast.LENGTH_SHORT).show();
+                    setResult(RESULT_OK); // Signal success
                     finish(); // ✅ go back to fragment
                 })
                 .addOnFailureListener(e -> {
@@ -198,8 +198,8 @@ public class AddMenuItemActivity extends AppCompatActivity {
             db = FirebaseFirestore.getInstance();
 
             // Initialize storage with explicit bucket URL
-            storage = FirebaseStorage.getInstance("gs://kitchnet-9ed77.firebasestorage.app");
-
+//            storage = FirebaseStorage.getInstance("gs://kitchnet-9ed77.firebasestorage.app");
+            storage = FirebaseStorage.getInstance("gs://kitchnet-9ed77.appspot.com");
             storageRef = storage.getReference();
 
             String storageBucket = storage.getApp().getOptions().getStorageBucket();
@@ -289,7 +289,8 @@ public class AddMenuItemActivity extends AppCompatActivity {
             String fileName = "menu_" + System.currentTimeMillis() + "_" + UUID.randomUUID().toString().substring(0, 8) + ".jpg";
 
             // Create reference with explicit path
-            StorageReference fileRef = storageRef.child("menu_images/" + fileName);
+//            StorageReference fileRef = storageRef.child("menu_images/" + fileName);
+            StorageReference fileRef = storageRef.child("menu_images/" + category + "/" + fileName);
 
             String fullPath = fileRef.getPath();
             Log.d(TAG, "Full storage path: " + fullPath);
@@ -328,7 +329,7 @@ public class AddMenuItemActivity extends AppCompatActivity {
 
                         String errorMsg = e.getMessage();
                         if (errorMsg != null && errorMsg.contains("does not exist")) {
-                            Toast.makeText(this, "Storage configuration error. Please check Firebase Console.\nSaving item without image...", Toast.LENGTH_LONG).show();
+                            Toast.makeText(this, "Storage configuration error. Please check Firebase Console. Saving item without image...", Toast.LENGTH_LONG).show();
                             // Save without image as fallback
                             progressDialog.show();
                             saveToFirestore(name, price, category, description, "");

@@ -1,8 +1,11 @@
 package com.example.kitchnet.Admin;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -25,12 +28,6 @@ import java.util.List;
 
 public class ItemsFragment extends Fragment {
 
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
-
-    private String mParam1;
-    private String mParam2;
-
     private RecyclerView recyclerItems;
     private MenuItemAdapter adapter;
     private List<MenuItem> itemList;
@@ -39,26 +36,16 @@ public class ItemsFragment extends Fragment {
     private FloatingActionButton btnAddItem;
     private SearchView searchView;
 
+    private final ActivityResultLauncher<Intent> editItemLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() == Activity.RESULT_OK) {
+                    // No manual refresh needed due to SnapshotListener
+                }
+            });
+
     public ItemsFragment() {
         // Required empty public constructor
-    }
-
-    public static ItemsFragment newInstance(String param1, String param2) {
-        ItemsFragment fragment = new ItemsFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
     }
 
     @Override
@@ -66,22 +53,28 @@ public class ItemsFragment extends Fragment {
                              Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_items, container, false);
 
-        // Initialize views
         recyclerItems = view.findViewById(R.id.recyclerItems);
         recyclerItems.setLayoutManager(new LinearLayoutManager(getContext()));
         btnAddItem = view.findViewById(R.id.btnAddItem);
         searchView = view.findViewById(R.id.searchView);
 
-        // Initialize Firebase and lists
         db = FirebaseFirestore.getInstance();
         itemList = new ArrayList<>();
         filteredList = new ArrayList<>();
 
-        // Set up adapter with filtered list
-        adapter = new MenuItemAdapter(getContext(), filteredList);
+        adapter = new MenuItemAdapter(getContext(), filteredList, item -> {
+            Intent intent = new Intent(getContext(), AddMenuItemActivity.class);
+            intent.putExtra("isEditMode", true);
+            intent.putExtra("itemId", item.getId());
+            intent.putExtra("name", item.getName());
+            intent.putExtra("price", item.getPrice());
+            intent.putExtra("category", item.getCategory());
+            intent.putExtra("description", item.getDescription());
+            intent.putExtra("imageUrl", item.getImageUrl());
+            editItemLauncher.launch(intent);
+        });
         recyclerItems.setAdapter(adapter);
 
-        // Set up SearchView listener
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -96,13 +89,11 @@ public class ItemsFragment extends Fragment {
             }
         });
 
-        // Add button click
         btnAddItem.setOnClickListener(v -> {
             Intent intent = new Intent(getContext(), AddMenuItemActivity.class);
-            startActivity(intent);
+            editItemLauncher.launch(intent);
         });
 
-        // Load items from Firestore
         loadItems();
 
         return view;
@@ -123,7 +114,6 @@ public class ItemsFragment extends Fragment {
                         }
                     }
 
-                    // Apply current search filter
                     filterItems(searchView.getQuery().toString());
                 });
     }
@@ -132,14 +122,10 @@ public class ItemsFragment extends Fragment {
         filteredList.clear();
 
         if (query == null || query.trim().isEmpty()) {
-            // Show all items if search is empty
             filteredList.addAll(itemList);
         } else {
-            // Filter items based on search query
             String lowerCaseQuery = query.toLowerCase().trim();
-
             for (MenuItem item : itemList) {
-                // Search in name, category, and description
                 if (item.getName().toLowerCase().contains(lowerCaseQuery) ||
                         item.getCategory().toLowerCase().contains(lowerCaseQuery) ||
                         (item.getDescription() != null &&
